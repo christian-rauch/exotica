@@ -1,0 +1,21 @@
+name: Bloom Debian Package
+
+on:
+  pull_request:
+    paths-ignore:
+      - "README.md"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ros: lyrical,  deb: resolute}
+
+    steps:
+      - uses: jspricke/ros-deb-builder-action@main
+        with:
+          DEB_DISTRO: ${{ matrix.deb }}
+          ROS_DISTRO: ${{ matrix.ros }}
